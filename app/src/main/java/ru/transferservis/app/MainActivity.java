@@ -1,9 +1,11 @@
 package ru.transferservis.app;
 
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.ViewCompat;
@@ -24,7 +26,7 @@ public final class MainActivity
             Bundle savedInstanceState
     ) {
         // Используем системный экран запуска без искусственной задержки.
-        SplashScreen.installSplashScreen(this);
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
 
         super.onCreate(
                 savedInstanceState
@@ -38,6 +40,13 @@ public final class MainActivity
                 findViewById(
                         R.id.bottomNavigation
                 );
+
+        splashScreen.setOnExitAnimationListener(splash ->
+                splash.getView().animate()
+                        .alpha(0f)
+                        .setDuration(180)
+                        .withEndAction(splash::remove)
+                        .start());
 
         applySystemBarInsets();
         configureNavigation();
@@ -80,6 +89,10 @@ public final class MainActivity
                 navController
         );
 
+        View navigationActions = findViewById(R.id.navigationActions);
+        findViewById(R.id.quickActionsButton).setOnClickListener(anchor ->
+                showQuickActions(anchor, navController));
+
         navController.addOnDestinationChangedListener(
                 (
                         controller,
@@ -98,12 +111,27 @@ public final class MainActivity
                                     || destinationId
                                     == R.id.profileFragment;
 
-                    bottomNavigationView.setVisibility(
+                    navigationActions.setVisibility(
                             showBottomNavigation
                                     ? View.VISIBLE
                                     : View.GONE
                     );
                 }
         );
+    }
+
+    private void showQuickActions(View anchor, NavController navController) {
+        PopupMenu menu = new PopupMenu(this, anchor, Gravity.END);
+        menu.getMenu().add(0, R.id.homeFragment, 0, R.string.quote_screen_title);
+        menu.getMenu().add(0, R.id.favoritesFragment, 1, R.string.favorites_title);
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.homeFragment) {
+                bottomNavigationView.setSelectedItemId(R.id.homeFragment);
+            } else {
+                navController.navigate(R.id.favoritesFragment);
+            }
+            return true;
+        });
+        menu.show();
     }
 }

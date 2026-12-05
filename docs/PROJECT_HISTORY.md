@@ -98,4 +98,10 @@
 4. Не изменять `master`, production runtime, секреты, staging ACL, схему D1 или подписывать APK по инициативе исторического документа.
 5. Приоритет — **проверка недостающего факта**, а не новый рефакторинг того, что уже существует.
 
+## Плавающее меню и заставка
+
+- 05.12.2026, `TransferServis`, ветка `feature/passenger-quick-actions` → `master`. Владелец запросил раскрытие быстрых действий и заставку. Вкладки BASE-07 сохранены. Быстрые действия ведут к существующей форме расчёта и локальным избранным адресам.
+- Стартовая тема AndroidX использует существующую эмблему с плавным исчезновением при готовности первого экрана. Дополнительная задержка запуска отсутствует.
+- Проверки: синтаксис изменённых XML и `git diff --check`. Локальная Android-сборка заблокирована загрузкой Gradle 9.6.0. Проверка на эмуляторе и CI ожидаются. Развёртывание не выполнялось.
+
 **Сверка источников:** GitHub REST history всех PR `TransferServis`, `uber-v3`, `public_html` от 30.10.2026; [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [VALIDATION.md](VALIDATION.md), [STAGING_ANDROID_DEBUG.md](STAGING_ANDROID_DEBUG.md), [RELEASE_SIGNING.md](RELEASE_SIGNING.md), [UI_02_HOME_QUOTE.md](UI_02_HOME_QUOTE.md), [API_CONTRACT_V1.md](https://github.com/lobanov0710-blip/uber-v3/blob/main/docs/API_CONTRACT_V1.md), технические аудиты от 17 и 21 октября.

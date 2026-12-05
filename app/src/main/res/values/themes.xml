@@ -45,4 +45,9 @@
         <item name="postSplashScreenTheme">@style/Theme.TransferServis</item>
     </style>
 
+    <style name="ShapeAppearanceOverlay.TransferServis.QuickActions" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
 </resources>
