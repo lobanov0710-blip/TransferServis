@@ -521,4 +521,5 @@
     <string name="history_repeat_route">Повторить поездку</string>
     <string name="history_repeat_prompt">Маршрут заполнен. Проверьте тариф и рассчитайте актуальную стоимость.</string>
 
+    <string name="quick_actions">Быстрые действия</string>
 </resources>
