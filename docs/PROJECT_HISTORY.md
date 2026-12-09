@@ -105,6 +105,30 @@
 - Проверки: синтаксис изменённых XML и `git diff --check`. Локальная Android-сборка заблокирована загрузкой Gradle 9.6.0. Проверка на эмуляторе и CI ожидаются. Развёртывание не выполнялось.
 
 - 05.12.2026, [PR №44](https://github.com/lobanov0710-blip/TransferServis/pull/44) слит в `master` коммитом `fc1da02` по подтверждению владельца. Пройдены Android CI №429, FAV-03 №16 и визуальная проверка запуска №38.
-- 09.12.2026, ветка `test/passenger-quick-actions` → `master`. В существующий прогон на изолированном AVD добавлен сценарий открытия обоих пунктов меню. Результат фиксируется в CI соответствующего PR. Слияние ожидает подтверждения владельца. Развёртывание не выполнялось.
+- 09.12.2026, [PR №45](https://github.com/lobanov0710-blip/TransferServis/pull/45) слит в `master` коммитом `330b8f8` по подтверждению владельца. [Android CI №431](https://github.com/lobanov0710-blip/TransferServis/actions/runs/48230848650) и [4 из 4 UI-тестов](https://github.com/lobanov0710-blip/TransferServis/actions/runs/48230848558) на изолированном Android 15 прошли, включая открытие обоих пунктов меню.
 
 **Сверка источников:** GitHub REST history всех PR `TransferServis`, `uber-v3`, `public_html` от 30.10.2026; [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [VALIDATION.md](VALIDATION.md), [STAGING_ANDROID_DEBUG.md](STAGING_ANDROID_DEBUG.md), [RELEASE_SIGNING.md](RELEASE_SIGNING.md), [UI_02_HOME_QUOTE.md](UI_02_HOME_QUOTE.md), [API_CONTRACT_V1.md](https://github.com/lobanov0710-blip/uber-v3/blob/main/docs/API_CONTRACT_V1.md), технические аудиты от 17 и 21 октября.
+
+## 28.11.2026 — TZ-02: проект чтения карточки назначения
+
+- По запросу владельца продолжить работы сверены MAP-01/MAP-02 и TZ-02 из ТЗ v0.2 с исходниками `TransferServis`, `uber-v3` и `public_html`. Приёмка UX-01 на физическом телефоне остаётся неподтверждённой.
+- В существующем чтении статуса нет данных машины и разрешённого контакта. Связка заказа, водителя и машины уже подготовлена в черновой ветке G2. Локально подтверждена разница схем после 4 миграций `main` и 25 миграций G2 на отдельной SQLite в памяти.
+- Оформлен [проект контракта TZ-02](TZ_02_PASSENGER_ASSIGNMENT_CONTRACT_DRAFT.md). Предложен v2-ответ со статусом и карточкой за один запрос. Маршрут и состав полей ожидают согласования. Показывать регистрационный телефон как контакт пассажира оснований пока нет.
+- Изменения документационные, на отдельной ветке от `master` `43abdc8`. Проверка физического телефона, интеграция API, изменение данных и развёртывание в эту работу не входили.
+
+### 28.11.2026 — TZ-02: утверждение и первый серверный срез
+
+- Владелец ответил «Утверждаю» на предложенный единый ответ v2 и состав карточки. До решения о публичном имени поле `driverDisplayName` пустое. Контакт для звонков остаётся отдельным вопросом TZ-03.
+- В [Worker PR №48](https://github.com/lobanov0710-blip/uber-v3/pull/48) реализован единый запрос статуса и автомобиля по действующей capability. Прошли 82 npm набора и отдельный локальный smoke workerd/D1. Обе ветки схемы G2 и серверной реализации остаются черновыми.
+- [PHP PR №13](https://github.com/lobanov0710-blip/public_html/pull/13) содержит отдельный маршрут только для STAGING. [PHP CI №46111762581](https://github.com/lobanov0710-blip/public_html/actions/runs/46111762581) успешно проверил синтаксис, подпись пути и общий лимит. Рабочие флаги не включены, текущий production не затронут. На момент этого среза Android v2 ожидал интеграционного прогона. Физическая проверка UX-01 также остаётся неподтверждённой.
+
+### 28.11.2026 — TZ-02: сквозная проверка и Android
+
+- [Локальная цепочка PHP/cURL → TLS → Worker → D1](https://github.com/lobanov0710-blip/public_html/actions/runs/46112287479) прошла на синтетическом заказе.
+- В [Android PR №43](https://github.com/lobanov0710-blip/TransferServis/pull/43) v2 доступен по отдельному Debug-флагу только на согласованном STAGING URL. [Android CI](https://github.com/lobanov0710-blip/TransferServis/actions/runs/46112647298) и [24/24 UI-проверки](https://github.com/lobanov0710-blip/TransferServis/actions/runs/46112647316) прошли на `fe5ece8`.
+- Следующая приёмка зависит от доступности согласованной схемы G2 в тестовом контуре. Проверка развёрнутого STAGING и физического телефона остаётся открытой.
+
+### 09.12.2026 — TZ-02: контракт и статус приёмки
+
+- [PR №42](https://github.com/lobanov0710-blip/TransferServis/pull/42) синхронизирован с `master` `330b8f8`. Изменения относительно `master` затрагивают только документацию. Слияние ожидает подтверждения владельца.
+- Для приёмки согласован отдельный QA-контур с синтетическим заказом. [Worker PR №49](https://github.com/lobanov0710-blip/uber-v3/pull/49) и [PHP PR №14](https://github.com/lobanov0710-blip/public_html/pull/14) содержат его реализацию. [Сквозная локальная проверка QA-контура](https://github.com/lobanov0710-blip/public_html/actions/runs/46131298691) прошла. [Инструкция по приёмке](https://github.com/lobanov0710-blip/TransferServis/blob/153d283f4fed8c96a44b4a549016676a753dcf6d/docs/TZ_02_ISOLATED_QA_RUNBOOK.md) закрепляет отдельные Worker, D1, путь на согласованном PHP-хосте и QA-сборку. Развёртывание этого контура и приёмка на физическом устройстве пока не подтверждены.
