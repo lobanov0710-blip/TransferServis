@@ -1,11 +1,14 @@
 package ru.transferservis.app.ui.home;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
@@ -60,6 +63,20 @@ public final class HomeRouteSwapUiTest {
         onView(withId(R.id.tariffDescription))
                 .check(matches(withText(R.string.tariff_minivan_description)));
     }
+    @Test
+    public void quickActionsOpenFavoritesAndTripForm() {
+        onView(withId(R.id.historyFragment)).perform(click());
+        onView(withId(R.id.quickActionsButton)).perform(click());
+        onView(withText(R.string.favorites_title)).inRoot(isPlatformPopup()).perform(click());
+        onView(withText(R.string.favorites_subtitle)).check(matches(isDisplayed()));
+
+        pressBack();
+        onView(withId(R.id.quickActionsButton)).perform(click());
+        onView(withText(R.string.quote_screen_title)).inRoot(isPlatformPopup()).perform(click());
+        onView(withId(R.id.fromInput)).check(matches(isDisplayed()));
+        onView(withId(R.id.toInput)).check(matches(isDisplayed()));
+    }
+
     @Test
     public void tariffLabelsAreFullyVisible() {
         onView(withId(R.id.tariffToggleGroup)).check((view, missing) -> {
