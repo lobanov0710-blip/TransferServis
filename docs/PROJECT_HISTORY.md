@@ -98,6 +98,15 @@
 4. Не изменять `master`, production runtime, секреты, staging ACL, схему D1 или подписывать APK по инициативе исторического документа.
 5. Приоритет — **проверка недостающего факта**, а не новый рефакторинг того, что уже существует.
 
+## Плавающее меню и заставка
+
+- 05.12.2026, `TransferServis`, ветка `feature/passenger-quick-actions` → `master`. Владелец запросил раскрытие быстрых действий и заставку. Вкладки BASE-07 сохранены. Быстрые действия ведут к существующей форме расчёта и локальным избранным адресам.
+- Стартовая тема AndroidX использует существующую эмблему с плавным исчезновением при готовности первого экрана. Дополнительная задержка запуска отсутствует.
+- Проверки: синтаксис изменённых XML и `git diff --check`. Локальная Android-сборка заблокирована загрузкой Gradle 9.6.0. Проверка на эмуляторе и CI ожидаются. Развёртывание не выполнялось.
+
+- 05.12.2026, [PR №44](https://github.com/lobanov0710-blip/TransferServis/pull/44) слит в `master` коммитом `fc1da02` по подтверждению владельца. Пройдены Android CI №429, FAV-03 №16 и визуальная проверка запуска №38.
+- 09.12.2026, [PR №45](https://github.com/lobanov0710-blip/TransferServis/pull/45) слит в `master` коммитом `330b8f8` по подтверждению владельца. [Android CI №431](https://github.com/lobanov0710-blip/TransferServis/actions/runs/48230848650) и [4 из 4 UI-тестов](https://github.com/lobanov0710-blip/TransferServis/actions/runs/48230848558) на изолированном Android 15 прошли, включая открытие обоих пунктов меню.
+
 **Сверка источников:** GitHub REST history всех PR `TransferServis`, `uber-v3`, `public_html` от 30.10.2026; [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md), [VALIDATION.md](VALIDATION.md), [STAGING_ANDROID_DEBUG.md](STAGING_ANDROID_DEBUG.md), [RELEASE_SIGNING.md](RELEASE_SIGNING.md), [UI_02_HOME_QUOTE.md](UI_02_HOME_QUOTE.md), [API_CONTRACT_V1.md](https://github.com/lobanov0710-blip/uber-v3/blob/main/docs/API_CONTRACT_V1.md), технические аудиты от 17 и 21 октября.
 
 ## 28.11.2026 — TZ-02: проект чтения карточки назначения
@@ -118,3 +127,8 @@
 - [Локальная цепочка PHP/cURL → TLS → Worker → D1](https://github.com/lobanov0710-blip/public_html/actions/runs/46112287479) прошла на синтетическом заказе.
 - В [Android PR №43](https://github.com/lobanov0710-blip/TransferServis/pull/43) v2 доступен по отдельному Debug-флагу только на согласованном STAGING URL. [Android CI](https://github.com/lobanov0710-blip/TransferServis/actions/runs/46112647298) и [24/24 UI-проверки](https://github.com/lobanov0710-blip/TransferServis/actions/runs/46112647316) прошли на `fe5ece8`.
 - Следующая приёмка зависит от доступности согласованной схемы G2 в тестовом контуре. Проверка развёрнутого STAGING и физического телефона остаётся открытой.
+
+### 09.12.2026 — TZ-02: контракт и статус приёмки
+
+- [PR №42](https://github.com/lobanov0710-blip/TransferServis/pull/42) синхронизирован с `master` `330b8f8`. Изменения относительно `master` затрагивают только документацию. Слияние ожидает подтверждения владельца.
+- Для приёмки согласован отдельный QA-контур с синтетическим заказом. [Worker PR №49](https://github.com/lobanov0710-blip/uber-v3/pull/49) и [PHP PR №14](https://github.com/lobanov0710-blip/public_html/pull/14) содержат его реализацию. [Сквозная локальная проверка QA-контура](https://github.com/lobanov0710-blip/public_html/actions/runs/46131298691) прошла. [Инструкция по приёмке](https://github.com/lobanov0710-blip/TransferServis/blob/153d283f4fed8c96a44b4a549016676a753dcf6d/docs/TZ_02_ISOLATED_QA_RUNBOOK.md) закрепляет отдельные Worker, D1, путь на согласованном PHP-хосте и QA-сборку. Развёртывание этого контура и приёмка на физическом устройстве пока не подтверждены.

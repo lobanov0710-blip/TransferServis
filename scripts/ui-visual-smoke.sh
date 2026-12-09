@@ -128,6 +128,7 @@ expected = {
     "swapRouteExchangesAddressesWithoutSubmission",
     "changingTariffShowsMatchingDescription",
     "tariffLabelsAreFullyVisible",
+    "quickActionsOpenFavoritesAndTripForm",
 }
 passed = set()
 reports = list(root.rglob("*.xml")) if root.exists() else []
@@ -144,10 +145,10 @@ for report in reports:
         passed.add(case.attrib["name"])
 
 print(f"UI02_INSTRUMENTED_CASES={','.join(sorted(passed))}")
-print(f"UI02_INSTRUMENTED_TESTS_PASSED={len(passed)}/3")
+print(f"UI02_INSTRUMENTED_TESTS_PASSED={len(passed)}/{len(expected)}")
 print(f"UI02_INSTRUMENTED_XML_REPORTS_FOUND={len(reports)}")
 if passed != expected:
-    raise SystemExit("ERROR: both view-only Espresso tests must actually execute and pass")
+    raise SystemExit("ERROR: all expected view-only Espresso tests must actually execute and pass")
 PY
 mkdir -p "$out/ui02-test-results"
 cp -a app/build/outputs/androidTest-results/connected/. "$out/ui02-test-results/" 2>/dev/null || true
